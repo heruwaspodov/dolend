@@ -28,15 +28,12 @@ test('tombol Google memulai OAuth dengan callback static', async ({ page }) => {
   expect(authorize.searchParams.get('redirect_to')).toBe(`${new URL(test.info().project.use.baseURL as string).origin}/auth/callback/`);
 });
 
-test('login dari Buat undangan menyimpan tujuan formulir event', async ({ page }) => {
-  await page.route('**/auth/v1/authorize?**', (route) => route.fulfill({ status: 200, contentType: 'text/html', body: '<p>Google OAuth</p>' }));
+test('Buat undangan memakai jalur login umum', async ({ page }) => {
   await page.goto('/event/create/');
-  await page.getByRole('link', { name: 'Masuk dengan Google' }).click();
-  await expect(page).toHaveURL(/\/account\/\?next=%2Fevent%2Fcreate%2F$/);
-  await page.getByRole('button', { name: 'Masuk dengan Google' }).click();
-  await page.waitForURL(/\/auth\/v1\/authorize/);
-  await page.goto('/account/');
-  expect(await page.evaluate(() => sessionStorage.getItem('dolend-auth-return-to'))).toBe('/event/create/');
+  const signIn = page.getByRole('link', { name: 'Masuk dengan Google' });
+  await expect(signIn).toHaveAttribute('href', '/account/');
+  await signIn.click();
+  await expect(page).toHaveURL(/\/account\/$/);
 });
 
 test('session Google memuat dan menyimpan profil sendiri', async ({ page }) => {

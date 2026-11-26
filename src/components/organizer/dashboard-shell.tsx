@@ -125,9 +125,10 @@ export function OrganizerDashboardShell({ children }: { children: React.ReactNod
 
   return <div className="min-h-dvh bg-[#f6f5f4] text-[#211f1d] lg:flex">
     <aside aria-label="Menu dashboard" className="fixed inset-y-0 left-0 z-20 hidden w-[252px] flex-col border-r border-[#e6e6e6] bg-white px-4 py-5 lg:flex">
-      <Link href="/dashboard/events/" className="mb-8 flex items-center gap-3 rounded-lg px-2 py-1 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0075de]">
+      <Link href="/dashboard/" className="mb-8 flex items-center gap-3 rounded-lg px-2 py-1 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0075de]">
         <span className="grid size-9 place-items-center rounded-xl bg-[#0075de] text-lg font-bold text-white">d</span>
         <span><span className="block text-lg font-semibold tracking-[-0.04em] text-[#171615]">dolend.</span><span className="block text-xs text-[#77736f]">Ruang aktivitasmu</span></span>
+        <span className="sr-only">Buka ringkasan</span>
       </Link>
       <NavigationLinks pathname={pathname} flags={navigationFlags} />
       <div className="mt-auto border-t border-[#e6e6e6] pt-4">
@@ -139,7 +140,7 @@ export function OrganizerDashboardShell({ children }: { children: React.ReactNod
     <div className="min-w-0 flex-1 lg:pl-[252px]">
       <header className="sticky top-0 z-10 flex min-h-16 items-center justify-between border-b border-[#e6e6e6] bg-white/95 px-4 backdrop-blur sm:px-7 lg:hidden">
         <div className="flex items-center gap-3">
-          <Link href="/dashboard/events/" className="text-xl font-semibold tracking-[-0.05em] text-[#171615]" aria-label="Dolend, My Event">dolend.</Link>
+          <Link href="/dashboard/" className="text-xl font-semibold tracking-[-0.05em] text-[#171615]" aria-label="Dolend, ringkasan">dolend.</Link>
         </div>
         <div className="flex items-center gap-3">
           <button

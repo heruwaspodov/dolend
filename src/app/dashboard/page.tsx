@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
-import { DashboardRedirect } from './dashboard-redirect';
+import { OrganizerDashboard } from '@/components/organizer/dashboard';
+import { OrganizerDashboardShell } from '@/components/organizer/dashboard-shell';
 
-export const metadata: Metadata = { title: 'My Event - Dolend', description: 'Lihat dan kelola event Dolend.' };
-export default function DashboardPage() { return <DashboardRedirect />; }
+export const metadata: Metadata = { title: 'Dashboard Organizer - Dolend', description: 'Buat dan kelola event Dolend.' };
+export default function DashboardPage() { return <OrganizerDashboardShell><OrganizerDashboard /></OrganizerDashboardShell>; }

@@ -37,7 +37,7 @@ export default function Home() {
             <a className="py-3 underline-offset-4 hover:text-black hover:underline" href="#faq">FAQ</a>
           </nav>
           <div className="flex items-center gap-1">
-            <Button asChild variant="ghost" className="min-h-11 px-3"><a href="/dashboard/events/">Masuk</a></Button>
+            <Button asChild variant="ghost" className="min-h-11 px-3"><a href="/dashboard/">Masuk</a></Button>
             <MobileNav />
           </div>
         </div>

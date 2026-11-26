@@ -18,9 +18,7 @@ export function AuthCallback() {
       if (exchangeError || !data.session) throw exchangeError ?? new Error('Sesi Google tidak tersedia.');
       await ensureOwnProfile(data.session.access_token);
       window.history.replaceState(window.history.state, '', '/auth/callback/');
-      const returnTo = window.sessionStorage.getItem('dolend-auth-return-to');
-      window.sessionStorage.removeItem('dolend-auth-return-to');
-      window.location.replace(returnTo === '/event/create/' ? returnTo : '/dashboard/events/');
+      window.location.replace('/dashboard/');
     };
     void finish().catch(() => {
       window.history.replaceState(window.history.state, '', '/auth/callback/');

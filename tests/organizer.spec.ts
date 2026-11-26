@@ -28,17 +28,21 @@ async function withSession(page: Page) {
   await page.addInitScript(({ value }) => localStorage.setItem('sb-fpbefabsqryxmnmxufjw-auth-token', JSON.stringify(value)), { value: session });
 }
 
-test('rute dashboard lama membuka My Event dengan dua menu utama', async ({ page }) => {
+test('logo workspace membuka ringkasan tanpa menu Ringkasan', async ({ page }) => {
   await withSession(page);
   await page.route('**/dolend-api/v1/organizer/events?view=active', route => route.fulfill({ status:200, contentType:'application/json', body:JSON.stringify({data:[publicEvent]}) }));
-  await page.goto('/dashboard/');
-  await expect(page).toHaveURL(/\/dashboard\/events\/$/);
+  await page.route('**/dolend-api/v1/organizer/events', route => route.fulfill({ status:200, contentType:'application/json', body:JSON.stringify({data:[publicEvent]}) }));
+  await page.goto('/dashboard/events/');
   await expect(page.getByRole('heading', { name:'My Event' })).toBeVisible();
+  await page.getByRole('link', { name: /ringkasan/i }).click();
+  await expect(page).toHaveURL(/\/dashboard\/$/);
+  await expect(page.getByRole('heading', { name: 'Selamat datang, Host' })).toBeVisible();
+  await expect(page.getByText('Semua event', { exact: true })).toBeVisible();
   if ((page.viewportSize()?.width ?? 1280) < 1024) {
     await page.getByRole('button', { name:'Buka menu dashboard' }).click();
   }
   const dashboardNav = page.getByRole('navigation', { name:'Navigasi utama' });
-  await expect(dashboardNav.getByRole('link', { name:'My Event' })).toHaveAttribute('aria-current', 'page');
+  await expect(dashboardNav.getByRole('link', { name:'My Event' })).toHaveAttribute('href', '/dashboard/events/');
   await expect(dashboardNav.getByRole('link', { name:'Akun' })).toHaveAttribute('href', '/account/');
   await expect(dashboardNav.getByRole('link', { name:'Ringkasan' })).toHaveCount(0);
   await expect(dashboardNav.getByRole('link')).toHaveCount(2);
@@ -47,6 +51,8 @@ test('rute dashboard lama membuka My Event dengan dua menu utama', async ({ page
   await expect(dashboardNav.getByRole('link', { name:'Tantangan' })).toHaveCount(0);
   await expect(dashboardNav.getByRole('link', { name:'Aktivitas', exact:true })).toHaveCount(0);
   expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
+  await dashboardNav.getByRole('link', { name:'My Event' }).click();
+  await expect(page.getByRole('heading', { name:'My Event' })).toBeVisible();
   await expect(page.getByRole('table', { name:'Daftar event yang kamu kelola' }).getByRole('row', { name:/Badminton Jumat/ })).toBeVisible();
   await expect(page.getByRole('link', { name:'Buat event', exact:true })).toHaveAttribute('href', '/event/create/');
   await expect(page.getByRole('link', { name:/^Badminton Jumat/ })).toHaveAttribute('href', `/event/manage/?id=${eventId}`);
@@ -63,13 +69,13 @@ test('rute dashboard lama membuka My Event dengan dua menu utama', async ({ page
   await expect(page).toHaveURL(`/event/manage/?id=${eventId}`);
 });
 
-test('Masuk dari landing dengan sesi aktif membuka My Event', async ({ page }) => {
+test('Masuk dari landing dengan sesi aktif membuka dashboard', async ({ page }) => {
   await withSession(page);
-  await page.route('**/dolend-api/v1/organizer/events?view=active', route => route.fulfill({ json: { data: [publicEvent] } }));
+  await page.route('**/dolend-api/v1/organizer/events', route => route.fulfill({ json: { data: [publicEvent] } }));
   await page.goto('/');
   await page.getByRole('link', { name: 'Masuk', exact: true }).click();
-  await expect(page).toHaveURL(/\/dashboard\/events\/$/);
-  await expect(page.getByRole('heading', { name: 'My Event' })).toBeVisible();
+  await expect(page).toHaveURL(/\/dashboard\/$/);
+  await expect(page.getByRole('heading', { name: 'Selamat datang, Host' })).toBeVisible();
 });
 
 test('My Event memisahkan pendaftaran dan arsip organizer', async ({ page }) => {

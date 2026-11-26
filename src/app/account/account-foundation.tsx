@@ -19,10 +19,6 @@ export function AccountFoundation() {
   useEffect(() => {
     const supabase = getSupabaseBrowserClient();
     void supabase.auth.getSession().then(({ data }) => {
-      if (data.session && new URLSearchParams(window.location.search).get('next') === '/event/create/') {
-        window.location.replace('/event/create/');
-        return;
-      }
       setSession(data.session);
       setSessionReady(true);
     });
@@ -36,17 +32,11 @@ export function AccountFoundation() {
   async function signInWithGoogle() {
     setSigningIn(true);
     setAuthError('');
-    if (new URLSearchParams(window.location.search).get('next') === '/event/create/') {
-      window.sessionStorage.setItem('dolend-auth-return-to', '/event/create/');
-    } else {
-      window.sessionStorage.removeItem('dolend-auth-return-to');
-    }
     const { error } = await getSupabaseBrowserClient().auth.signInWithOAuth({
       provider: 'google',
       options: { redirectTo: `${window.location.origin}/auth/callback/` },
     });
     if (error) {
-      window.sessionStorage.removeItem('dolend-auth-return-to');
       setAuthError('Google belum dapat dibuka. Coba lagi.');
       setSigningIn(false);
     }
