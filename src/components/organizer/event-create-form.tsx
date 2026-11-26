@@ -123,7 +123,7 @@ export function EventCreateForm() {
     } catch (reason) { setError(reason instanceof Error ? reason.message : 'Event belum dapat dibuat.'); setSaving(false); }
   }
 
-  if (!session) return <SessionGate ready={ready} />;
+  if (!session) return <SessionGate ready={ready} returnTo="/event/create/" />;
   const workspace = selectedWorkspace ?? workspaces[0]?.id;
   const fixedPriceControls = fixedPrice ? <div className="ml-6 grid gap-4 rounded-lg bg-[#f6f5f4] p-4 sm:grid-cols-2">
     {!priceOptionsEnabled && <div>

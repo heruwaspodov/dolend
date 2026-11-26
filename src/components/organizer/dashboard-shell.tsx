@@ -9,7 +9,6 @@ import {
   ChartNoAxesColumnIncreasing,
   ChevronRight,
   Compass,
-  LayoutDashboard,
   LogOut,
   Menu,
   Trophy,
@@ -26,7 +25,7 @@ import {
 import { getSupabaseBrowserClient } from '@/lib/supabase/browser';
 import { useOrganizerSession } from '@/lib/use-organizer-session';
 
-type NavigationLink = { href: string; label: string; icon: typeof LayoutDashboard; feature?: WorkspaceNavigationFlag };
+type NavigationLink = { href: string; label: string; icon: typeof UserRound; feature?: WorkspaceNavigationFlag };
 type NavigationSection = { label: string; feature?: WorkspaceNavigationFlag; links: NavigationLink[] };
 
 const navigation: NavigationSection[] = [
@@ -34,7 +33,6 @@ const navigation: NavigationSection[] = [
     label: 'MENU UTAMA',
     links: [
       { href: '/account/', label: 'Akun', icon: UserRound },
-      { href: '/dashboard/', label: 'Ringkasan', icon: LayoutDashboard },
       { href: '/dashboard/events/', label: 'My Event', icon: CalendarDays },
     ],
   },
@@ -70,7 +68,7 @@ function NavigationLinks({ pathname, flags, onNavigate }: { pathname: string; fl
           const destination = href.replace(/\/+$/, '') || '/';
           const active = href.includes('#')
             ? currentPath === '/event/manage'
-            : currentPath === destination || (destination !== '/dashboard' && currentPath.startsWith(`${destination}/`));
+            : currentPath === destination || currentPath.startsWith(`${destination}/`);
           return <li key={href}>
             <Link
               href={href}
@@ -127,7 +125,7 @@ export function OrganizerDashboardShell({ children }: { children: React.ReactNod
 
   return <div className="min-h-dvh bg-[#f6f5f4] text-[#211f1d] lg:flex">
     <aside aria-label="Menu dashboard" className="fixed inset-y-0 left-0 z-20 hidden w-[252px] flex-col border-r border-[#e6e6e6] bg-white px-4 py-5 lg:flex">
-      <Link href="/dashboard/" className="mb-8 flex items-center gap-3 rounded-lg px-2 py-1 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0075de]">
+      <Link href="/dashboard/events/" className="mb-8 flex items-center gap-3 rounded-lg px-2 py-1 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0075de]">
         <span className="grid size-9 place-items-center rounded-xl bg-[#0075de] text-lg font-bold text-white">d</span>
         <span><span className="block text-lg font-semibold tracking-[-0.04em] text-[#171615]">dolend.</span><span className="block text-xs text-[#77736f]">Ruang aktivitasmu</span></span>
       </Link>
@@ -141,7 +139,7 @@ export function OrganizerDashboardShell({ children }: { children: React.ReactNod
     <div className="min-w-0 flex-1 lg:pl-[252px]">
       <header className="sticky top-0 z-10 flex min-h-16 items-center justify-between border-b border-[#e6e6e6] bg-white/95 px-4 backdrop-blur sm:px-7 lg:hidden">
         <div className="flex items-center gap-3">
-          <Link href="/dashboard/" className="text-xl font-semibold tracking-[-0.05em] text-[#171615]" aria-label="Dolend, ringkasan">dolend.</Link>
+          <Link href="/dashboard/events/" className="text-xl font-semibold tracking-[-0.05em] text-[#171615]" aria-label="Dolend, My Event">dolend.</Link>
         </div>
         <div className="flex items-center gap-3">
           <button

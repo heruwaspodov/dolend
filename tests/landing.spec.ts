@@ -175,13 +175,14 @@ test('navigation works with desktop links and mobile menu', async ({ page }, inf
   await expect(page.getByRole('heading', { name: 'Pertanyaan umum' })).toBeInViewport();
 });
 
-test('landing links to the existing account sign-in', async ({ page }) => {
+test('landing opens My Event as the sign-in destination', async ({ page }) => {
   await page.goto('/');
   const signIn = page.getByRole('link', { name: 'Masuk', exact: true });
   await expect(signIn).toBeInViewport();
   await signIn.focus();
   await page.keyboard.press('Enter');
-  await expect(page).toHaveURL(/\/account\/$/);
+  await expect(page).toHaveURL(/\/dashboard\/events\/$/);
+  await expect(page.getByRole('link', { name: 'Masuk dengan Google' })).toHaveAttribute('href', '/account/');
 });
 
 test('older DP links open as fixed prices without treating deposits as full payments', async ({ page }) => {
